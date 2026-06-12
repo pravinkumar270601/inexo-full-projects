@@ -14,7 +14,7 @@ export function AppProviders({ children }) {
       <QueryClientProvider client={queryClient}>
         <ThemeProvider theme={theme}>
           <CssBaseline />
-          <BrowserRouter>{children}</BrowserRouter>
+          <BrowserRouter basename="/admin">{children}</BrowserRouter>
         </ThemeProvider>
         <ReactQueryDevtools initialIsOpen={false} />
       </QueryClientProvider>

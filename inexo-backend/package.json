@@ -10,7 +10,8 @@
     "start:prod": "cross-env NODE_ENV=production node server.js",
     "build:website": "npm run build --prefix ../inexo-website",
     "build:admin": "npm run build --prefix ../inexo-admin-portal",
-    "build:frontends": "npm run build:website && npm run build:admin"
+    "build:frontends": "npm run build:website && npm run build:admin",
+    "db:seed": "node scripts/seed.js"
   },
   "keywords": [
     "inexo",

@@ -11,6 +11,7 @@ const AuthUsersPage = lazy(() => import('@/pages/AuthUsersPage'))
 const CatalogPage = lazy(() => import('@/pages/CatalogPage'))
 const MediaFormsPage = lazy(() => import('@/pages/MediaFormsPage'))
 const SettingsPage = lazy(() => import('@/pages/SettingsPage'))
+const NewsEventsPage = lazy(() => import('@/pages/NewsEventsPage'))
 
 function RouteLoader() {
   return (
@@ -31,6 +32,7 @@ export function AppRoutes() {
             <Route element={<DashboardPage />} path="/dashboard" />
             <Route element={<AuthUsersPage />} path="/auth-users" />
             <Route element={<CatalogPage />} path="/catalog" />
+            <Route element={<NewsEventsPage />} path="/news-events" />
             <Route element={<MediaFormsPage />} path="/media-forms" />
             <Route element={<SettingsPage />} path="/settings" />
           </Route>

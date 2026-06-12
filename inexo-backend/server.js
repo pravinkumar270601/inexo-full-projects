@@ -1,10 +1,9 @@
-// Trigger nodemon restart for database re-seeding
 const http = require('node:http');
 const app = require('./app/app');
 const env = require('./app/config/env');
 const { initializeDatabase } = require('./app/models');
 const logger = require('./app/utils/logger');
-const { seedCatalogData, seedDefaultAuthData } = require('./app/services/bootstrap.service');
+const { seedDefaultAuthData } = require('./app/services/bootstrap.service');
 
 function handleListenError(error) {
   if (error.code === 'EADDRINUSE') {
@@ -20,11 +19,6 @@ async function startServer() {
   try {
     await initializeDatabase();
     await seedDefaultAuthData();
-    if (env.SEED_CATALOG) {
-      await seedCatalogData();
-    } else {
-      logger.info({ seedCatalog: false }, 'Catalog seeding skipped (SEED_CATALOG=false)');
-    }
 
     const server = http.createServer(app);
 
@@ -32,7 +26,7 @@ async function startServer() {
 
     logger.info({ port: env.PORT, env: env.NODE_ENV }, 'Starting Inexo backend server');
 
-    server.listen(env.PORT, () => {
+    server.listen(env.PORT, '0.0.0.0', () => {
       logger.info({ port: env.PORT, env: env.NODE_ENV }, 'Inexo backend listening');
     });
 

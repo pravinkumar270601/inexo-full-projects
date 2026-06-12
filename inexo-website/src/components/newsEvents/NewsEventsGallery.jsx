@@ -1,43 +1,29 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { Container } from '@/components/common/Container'
 import { SectionLabel } from '@/components/common/SectionLabel'
-
-// Image imports
-import Foundry_Solutions from '@/assets/images/home/Foundry_Solutions.png'
-import Social_Responsibility from '@/assets/images/home/Social_Responsibility.png'
-import facilityImage from '@/assets/images/home/who-we-are-facility.png'
-import certificateImage from '@/assets/images/home/certificateImage.png'
-import old_man from '@/assets/images/home/old_man.png'
-import ADAPTOR from '@/assets/images/solutions/ADAPTOR.png'
-import BRACKET from '@/assets/images/solutions/BRACKET.png'
-import INNER_HUB from '@/assets/images/solutions/INNER HUB.png'
-import PORT_BLOCK from '@/assets/images/solutions/PORT BLOCK.png'
-import YOKE from '@/assets/images/solutions/YOKE.png'
-import SWIVELLING_LEVER from '@/assets/images/solutions/SWIVELLING LEVER.png'
-
-const galleryPages = [
-  [
-    { id: 1, src: Foundry_Solutions, alt: 'INEXO representatives at exhibition stand' },
-    { id: 2, src: facilityImage, alt: 'INEXO state-of-the-art facility' },
-    { id: 3, src: certificateImage, alt: 'INEXO quality standards & certifications' },
-    { id: 4, src: old_man, alt: 'Customer discussion at exhibition stand' },
-    { id: 5, src: INNER_HUB, alt: 'Inner Hub display casting' },
-    { id: 6, src: Social_Responsibility, alt: 'INEXO supporting communities' },
-  ],
-  [
-    { id: 7, src: ADAPTOR, alt: 'Adaptor product casting' },
-    { id: 8, src: BRACKET, alt: 'Bracket product casting' },
-    { id: 9, src: YOKE, alt: 'Yoke product casting' },
-    { id: 10, src: SWIVELLING_LEVER, alt: 'Swivelling Lever product casting' },
-    { id: 11, src: PORT_BLOCK, alt: 'Port Block product casting' },
-    { id: 12, src: Foundry_Solutions, alt: 'INEXO casting demonstration' },
-  ],
-]
+import { useGalleryItemsQuery } from '@/hooks/useGalleryItemsQuery'
 
 export function NewsEventsGallery() {
+  const { data: galleryItems = [], isLoading } = useGalleryItemsQuery()
+
+  const galleryPages = useMemo(() => {
+    const pages = []
+    for (let i = 0; i < galleryItems.length; i += 6) {
+      pages.push(galleryItems.slice(i, i + 6))
+    }
+    return pages
+  }, [galleryItems])
+
   const [currentPage, setCurrentPage] = useState(0)
   const [activeImage, setActiveImage] = useState(null)
   const totalPages = galleryPages.length
+
+  // Reset current page if it is out of bounds due to dynamic deletion
+  useEffect(() => {
+    if (currentPage >= totalPages && totalPages > 0) {
+      setCurrentPage(totalPages - 1)
+    }
+  }, [currentPage, totalPages])
 
   // Lock scroll on body when modal is open
   useEffect(() => {
@@ -50,6 +36,18 @@ export function NewsEventsGallery() {
       document.body.style.overflow = ''
     }
   }, [activeImage])
+
+  if (isLoading) {
+    return (
+      <section className="bg-white pb-14 sm:pb-18 lg:pb-[120px] pt-14 sm:pt-18 lg:pt-[100px] border-t border-gray-100/50">
+        <Container>
+          <div className="text-center text-gray-500 py-10 font-sans">
+            Loading Gallery...
+          </div>
+        </Container>
+      </section>
+    )
+  }
 
   const handlePrev = () => {
     if (currentPage > 0) {

@@ -1,30 +1,27 @@
-import Foundry_Solutions from '@/assets/images/home/Foundry_Solutions.png'
-import Social_Responsibility from '@/assets/images/home/Social_Responsibility.png'
+import { useNavigate } from 'react-router-dom'
+import { useNewsEventsQuery } from '@/hooks/useNewsEventsQuery'
 import { Container } from '@/components/common/Container'
 import { NewsMediaCard } from '@/components/home/NewsMediaCard'
 
-const newsItems = [
-  {
-    id: 'industry-exhibition',
-    image: Foundry_Solutions,
-    imageAlt: 'INEXO representatives at an industry exhibition',
-    title: 'INEXO Showcases Advanced Foundry Solutions at Industry Exhibition',
-    description:
-      'INEXO Metal Casts successfully participated in a major industry exhibition, showcasing its advanced feeding systems and innovative casting solutions.',
-    date: '07/02/2026',
-  },
-  {
-    id: 'csr-community',
-    image: Social_Responsibility,
-    imageAlt: 'INEXO team supporting a community program',
-    title: 'Supporting Communities Through Social Responsibility',
-    description:
-      'INEXO Metal Casts continues to strengthen its commitment to community development through meaningful CSR initiatives.',
-    date: '07/02/2026',
-  },
-]
-
 export function HomeNewsMedia() {
+  const navigate = useNavigate()
+  const { data: newsEvents = [], isLoading } = useNewsEventsQuery()
+
+  // Get the latest 2 news items
+  const latestEvents = newsEvents.slice(0, 2)
+
+  if (isLoading) {
+    return (
+      <section className="bg-white py-14 sm:py-18 lg:py-[120px]">
+        <Container>
+          <div className="text-center text-gray-500 py-10 font-sans">
+            Loading News & Media...
+          </div>
+        </Container>
+      </section>
+    )
+  }
+
   return (
     <section className="bg-white py-14 sm:py-18 lg:py-[120px]">
       <Container>
@@ -45,7 +42,7 @@ export function HomeNewsMedia() {
 
           <div className="w-full">
             <div className="grid w-full grid-cols-1 gap-8 md:grid-cols-2 min-[1400px]:max-w-[920px]">
-              {newsItems.map((item) => (
+              {latestEvents.map((item) => (
                 <NewsMediaCard
                   key={item.id}
                   date={item.date}
@@ -53,17 +50,18 @@ export function HomeNewsMedia() {
                   image={item.image}
                   imageAlt={item.imageAlt}
                   title={item.title}
+                  onClick={() => navigate('/news-events', { state: { openEventId: item.id } })}
                 />
               ))}
             </div>
 
             <div className="mt-8 flex justify-end lg:mt-10">
-              <a
-                className="inline-flex min-h-[52px] min-w-[126px] items-center justify-center rounded-full border border-brand-blue px-8 font-serif text-[19px] font-bold leading-none text-brand-blue transition-colors hover:bg-brand-blue hover:text-white lg:min-h-[58px] lg:min-w-[140px]"
-                href="#"
+              <button
+                className="inline-flex min-h-[52px] min-w-[126px] items-center justify-center rounded-full border border-brand-blue px-8 font-serif text-[19px] font-bold leading-none text-brand-blue transition-colors hover:bg-brand-blue hover:text-white lg:min-h-[58px] lg:min-w-[140px] cursor-pointer"
+                onClick={() => navigate('/news-events')}
               >
                 View All
-              </a>
+              </button>
             </div>
           </div>
         </div>

@@ -27,6 +27,8 @@ db.Product = require('./catalog_models/product.model')(sequelize, DataTypes);
 db.ProductFeature = require('./catalog_models/product_feature.model')(sequelize, DataTypes);
 db.ProductBenefit = require('./catalog_models/product_benefit.model')(sequelize, DataTypes);
 db.ProductMedia = require('./catalog_models/product_media.model')(sequelize, DataTypes);
+db.NewsEvent = require('./news_events_models/news_event.model')(sequelize, DataTypes);
+db.GalleryItem = require('./news_events_models/gallery_item.model')(sequelize, DataTypes);
 
 db.Role.hasMany(db.AuthUser, {
   foreignKey: 'role_id',
